@@ -168,3 +168,20 @@ http://localhost:8000
 - Hubble images are presented with their original NASA/ESA/Hubble and Hubble Heritage Team credits.
 - Hubble gallery source: [RocketSTEM — Hubble's Top 100 images](https://www.rocketstem.org/2015/04/23/the-top-100-images-of-the-universe-captured-by-the-hubble-space-telescope/)
 - Planet and space exploration facts are presented for educational purposes.
+
+## Cloudflare Pages deployment
+
+The repository includes a pre-rendered static build in `dist/` for Cloudflare Pages. The PHP page is rendered to `index.html`, while the CSS, JavaScript, and image assets are copied unchanged.
+
+Production URL:
+
+```text
+https://outbound-space-exploration.pages.dev/
+```
+
+Redeploy after changes:
+
+```powershell
+curl.exe -s http://localhost:8000 -o index.html
+npx wrangler pages deploy dist --project-name=outbound-space-exploration --branch=main
+```
