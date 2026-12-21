@@ -123,13 +123,13 @@ cd "C:\Users\croma\OneDrive\Desktop\Space\outbound-php"
 3. Start the PHP server:
 
 ```powershell
-php -S localhost:8000
+php -S localhost:8080
 ```
 
 4. Open:
 
 ```text
-http://localhost:8000
+http://localhost:8080
 ```
 
 5. Stop the server with `Ctrl+C`.
@@ -182,6 +182,6 @@ https://outbound-space-exploration.pages.dev/
 Redeploy after changes:
 
 ```powershell
-curl.exe -s http://localhost:8000 -o index.html
+curl.exe -s http://localhost:8080/index.php -o index.html
 npx wrangler pages deploy dist --project-name=outbound-space-exploration --branch=main
 ```
