@@ -82,9 +82,14 @@ addEventListener("pointermove", (event) => {
   glow.style.left = `${glowX}px`;
   glow.style.top = `${glowY}px`;
   glow.style.opacity = "1";
+  const interactive = event.target.closest(
+    "a, button, input, select, canvas, figure, .info-card, .target-grid article",
+  );
+  glow.classList.toggle("is-hovering", Boolean(interactive));
 });
 document.documentElement.addEventListener("mouseleave", () => {
   glow.style.opacity = "0";
+  glow.classList.remove("is-hovering");
 });
 
 document.querySelectorAll("section").forEach((section) => {
