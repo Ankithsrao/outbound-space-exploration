@@ -69,8 +69,8 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const textureLoader = new THREE.TextureLoader();
   const photoMaps = {
-    Earth: 'images/earth-enhanced.jpg',
-    'The Moon': 'images/moon-enhanced.jpg',
+    Earth: 'images/earth-enhanced.webp',
+    'The Moon': 'images/moon-enhanced.webp',
   };
   const photos = {};
   Object.entries(photoMaps).forEach(([name, source]) => {
@@ -156,9 +156,15 @@
       canvas.onpointerup = canvas.onpointercancel = () => (dragging = false);
 
       const heroStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let heroVisible = true;
+      new IntersectionObserver(([entry]) => {
+        heroVisible = entry.isIntersecting;
+      }, { rootMargin: '100px' }).observe(orb);
       function renderHero() {
-        if (!dragging && !heroStill) earth.rotation.y += 0.0022;
-        heroRenderer.render(heroScene, heroCamera);
+        if (heroVisible) {
+          if (!dragging && !heroStill) earth.rotation.y += 0.0022;
+          heroRenderer.render(heroScene, heroCamera);
+        }
         if (!heroStill) requestAnimationFrame(renderHero);
       }
       renderHero();
@@ -210,9 +216,15 @@
     };
     canvas.onpointerup = canvas.onpointercancel = () => (lastX = null);
 
+    let planetVisible = true;
+    new IntersectionObserver(([entry]) => {
+      planetVisible = entry.isIntersecting;
+    }, { rootMargin: '150px' }).observe(box);
     (function spin() {
-      if (!still && lastX === null) planet.rotation.y += 0.003;
-      renderer.render(scene, camera);
+      if (planetVisible) {
+        if (!still && lastX === null) planet.rotation.y += 0.003;
+        renderer.render(scene, camera);
+      }
       if (!still) requestAnimationFrame(spin);
     })();
   });

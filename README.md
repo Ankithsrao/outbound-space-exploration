@@ -161,6 +161,9 @@ http://localhost:8080
 - Lazy-loaded Hubble gallery images
 - Pixel-ratio limits and asynchronous animation rendering
 - Texture anisotropy where supported
+- Lazy-loaded Hubble gallery images
+- WebP image formats for faster downloads
+- Off-screen 3D scenes pause rendering
 
 ## Credits
 

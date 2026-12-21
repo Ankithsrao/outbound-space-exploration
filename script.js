@@ -25,7 +25,7 @@ document.querySelectorAll("#trip section").forEach((s) => {
 const cv = document.getElementById("sky"),
   x = cv.getContext("2d"),
   still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const stars = Array.from({ length: 220 }, () => [
+const stars = Array.from({ length: 120 }, () => [
   Math.random(),
   Math.random(),
   Math.random(),
@@ -76,16 +76,21 @@ function updatePageChrome() {
 addEventListener("scroll", updatePageChrome, { passive: true });
 updatePageChrome();
 
+let glowFrame = 0;
 addEventListener("pointermove", (event) => {
-  glowX = event.clientX;
-  glowY = event.clientY;
-  glow.style.left = `${glowX}px`;
-  glow.style.top = `${glowY}px`;
-  glow.style.opacity = "1";
-  const interactive = event.target.closest(
-    "a, button, input, select, canvas, figure, .info-card, .target-grid article",
-  );
-  glow.classList.toggle("is-hovering", Boolean(interactive));
+  if (glowFrame) return;
+  glowFrame = requestAnimationFrame(() => {
+    glowFrame = 0;
+    glowX = event.clientX;
+    glowY = event.clientY;
+    glow.style.left = `${glowX}px`;
+    glow.style.top = `${glowY}px`;
+    glow.style.opacity = "1";
+    const interactive = event.target.closest(
+      "a, button, input, select, canvas, figure, .info-card, .target-grid article",
+    );
+    glow.classList.toggle("is-hovering", Boolean(interactive));
+  });
 });
 document.documentElement.addEventListener("mouseleave", () => {
   glow.style.opacity = "0";

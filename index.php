@@ -12,6 +12,8 @@ function e($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
 <title>Outbound: a journey from Earth</title>
 <meta name="claude:search" content="Outbound is an interactive space exploration website. Scroll from the International Space Station out to Proxima Centauri, send a light-speed signal to each destination, and check what you would weigh on other worlds. Dark, with a moving starfield and drawn planets.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preload" as="image" href="images/earth-enhanced.webp" type="image/webp">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -141,15 +143,15 @@ function e($v) { return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'); }
   </div>
   <div class="hubble-grid">
     <figure class="hubble-feature">
-      <img src="images/hubble-pillars.jpg" alt="The Eagle Nebula's Pillars of Creation in visible light" loading="lazy">
+      <img src="images/hubble-pillars.webp" alt="The Eagle Nebula's Pillars of Creation in visible light" loading="lazy" decoding="async" fetchpriority="low">
       <figcaption><span>01</span><div><strong>Pillars of Creation</strong><small>Eagle Nebula · NASA, ESA/Hubble · Hubble Heritage Team</small></div></figcaption>
     </figure>
     <figure>
-      <img src="images/hubble-antennae.jpg" alt="The Antennae Galaxies in a violent collision" loading="lazy">
+      <img src="images/hubble-antennae.webp" alt="The Antennae Galaxies in a violent collision" loading="lazy" decoding="async" fetchpriority="low">
       <figcaption><span>02</span><div><strong>Antennae Galaxies</strong><small>NGC 4038 and NGC 4039 · ESA/Hubble &amp; NASA</small></div></figcaption>
     </figure>
     <figure>
-      <img src="images/hubble-deep-field.jpg" alt="Thousands of galaxies in the Hubble Ultra Deep Field" loading="lazy">
+      <img src="images/hubble-deep-field.webp" alt="Thousands of galaxies in the Hubble Ultra Deep Field" loading="lazy" decoding="async" fetchpriority="low">
       <figcaption><span>03</span><div><strong>Hubble Ultra Deep Field</strong><small>Nearly 10,000 galaxies · NASA/ESA · Hubble Heritage Team</small></div></figcaption>
     </figure>
   </div>

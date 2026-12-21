@@ -71,13 +71,13 @@
   earth.add(moon);
 
   const textureLoader = new THREE.TextureLoader();
-  textureLoader.load('images/earth-enhanced.jpg', (texture) => {
+  textureLoader.load('images/earth-enhanced.webp', (texture) => {
     texture.encoding = THREE.sRGBEncoding;
     texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
     earth.material.map = texture;
     earth.material.needsUpdate = true;
   });
-  textureLoader.load('images/moon-enhanced.jpg', (texture) => {
+  textureLoader.load('images/moon-enhanced.webp', (texture) => {
     texture.encoding = THREE.sRGBEncoding;
     texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
     moon.material.map = texture;
@@ -100,16 +100,22 @@
   resize();
 
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let solarVisible = true;
+  new IntersectionObserver(([entry]) => {
+    solarVisible = entry.isIntersecting;
+  }, { rootMargin: '150px' }).observe(section);
 
   function frame(time) {
-    const years = time / 12000; // one Earth year every 12 seconds
-    planets.forEach((p) => {
-      const a = p.start - (years / p.years) * Math.PI * 2;
-      p.mesh.position.set(Math.cos(a) * p.distance, 0, Math.sin(a) * p.distance);
-    });
-    const m = -years * 13.4 * Math.PI * 2; // about 13 Moon orbits per year
-    moon.position.set(Math.cos(m) * 1.2, 0, Math.sin(m) * 1.2);
-    renderer.render(scene, camera);
+    if (solarVisible) {
+      const years = time / 12000; // one Earth year every 12 seconds
+      planets.forEach((p) => {
+        const a = p.start - (years / p.years) * Math.PI * 2;
+        p.mesh.position.set(Math.cos(a) * p.distance, 0, Math.sin(a) * p.distance);
+      });
+      const m = -years * 13.4 * Math.PI * 2; // about 13 Moon orbits per year
+      moon.position.set(Math.cos(m) * 1.2, 0, Math.sin(m) * 1.2);
+      renderer.render(scene, camera);
+    }
     if (!still) requestAnimationFrame(frame);
   }
   frame(0);

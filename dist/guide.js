@@ -54,7 +54,7 @@
   scene.add(globe, sun, new THREE.AmbientLight(0xffffff, 0.45));
 
   const loader = new THREE.TextureLoader();
-  const sources = window.PLANET_IMAGES || { Earth: 'images/earth-enhanced.jpg', Moon: 'images/moon-enhanced.jpg' };
+  const sources = window.PLANET_IMAGES || { Earth: 'images/earth-enhanced.webp', Moon: 'images/moon-enhanced.webp' };
   const maps = {};
   for (const name in sources) {
     maps[name] = loader.load(sources[name], (texture) => {
